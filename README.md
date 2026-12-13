@@ -39,15 +39,27 @@ Site statique minimaliste conçu avec **Astro** et **Sharp**, prêt pour un dép
 
 ## Publier sur GitHub Pages
 
-Le dépôt contient le workflow `.github/workflows/deploy.yml` : à chaque `git push` sur la branche `main`, GitHub Actions exécute `npm run build` (optimisation des images + génération Astro) et déploie le site sur GitHub Pages.
+Le site est déjà publié via la branche `gh-pages` à l'adresse **https://olepicard.github.io/CZ.ceram/**.
 
-Commandes locales pour publier une mise à jour :
+### Option A — Déploiement manuel (branche `gh-pages`)
 
 ```bash
-npm run optimize
+npm run build
 git add .
 git commit -m "Mise à jour du catalogue"
-git push
+git push origin main
 ```
 
-Dans les réglages du dépôt GitHub (**Settings → Pages**), vérifiez simplement que **Source** est réglé sur **GitHub Actions**.
+Puis publiez le dossier `dist/` sur la branche `gh-pages` (ou activez l'Option B ci-dessous).
+
+### Option B — Déploiement automatique via GitHub Actions
+
+Le fichier `.github/workflows/deploy.yml` est prêt dans le dépôt local. Pour l'envoyer sur GitHub (nécessite le scope `workflow` sur votre session `gh`) et passer **Settings → Pages** sur **GitHub Actions** :
+
+```bash
+gh auth refresh -h github.com -s workflow
+git add .github/workflows/deploy.yml
+git commit -m "Active le workflow GitHub Pages"
+git push origin main
+```
+
