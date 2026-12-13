@@ -1,0 +1,12 @@
+# Dépendances et build
+node_modules/
+dist/
+.astro/
+
+# Photos brutes d'appareil photo (trop volumineuses pour Git)
+photos-vrac/
+
+# Outils / OS
+.DS_Store
+Thumbs.db
+*.log

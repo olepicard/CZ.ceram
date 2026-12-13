@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import catalog from '../data/catalog.json';
+import { withBase } from '../utils/paths';
+
+const highlight = catalog.categories.find((c) => c.slug === 'vases')?.cover ?? catalog.categories[0]?.cover;
+---
+
+<BaseLayout
+  title="L'Atelier — CZ.Ceram"
+  description="La démarche artisanale de CZ.Ceram : travail du grès, recherche d'émaux minéraux et cuisson haute température."
+>
+  <section class="page-intro">
+    <div class="container">
+      <h1>L'Atelier</h1>
+      <p class="lead">
+        Une approche lente et sensible de la matière, entre tournage, modelage et recherche d'émaux.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container atelier-grid">
+      <div class="prose">
+        <div>
+          <h2>La terre & le geste</h2>
+          <p>
+            Chaque pièce née à l'atelier <strong>CZ.Ceram</strong> est façonnée en grès, choisi pour sa densité, sa robustesse et sa présence tactile. Entre pièces tournées aux lignes épurées et formes modelées plus organiques, chaque objet conserve la trace discrète de la main et du feu.
+          </p>
+          <p>
+            Les séries sont volontairement restreintes : chaque soliflore, bol, assiette ou vase est pensé comme une pièce singulière, destinée à accompagner le quotidien avec sobriété.
+          </p>
+        </div>
+
+        <div>
+          <h2>Les émaux & la cuisson</h2>
+          <p>
+            L'atelier développe ses propres recherches d'émaux à partir de matières minérales : blancs cristallisés, céladons doux, bleus cendrés, ou terres mêlées laissées brutes par endroits pour contraster avec la brillance de la couverte.
+          </p>
+          <p>
+            Les cuissons haute température — ainsi que certaines pièces enfumées ou craquelées selon la technique du raku — révèlent des nuances imprévisibles qui font l'identité de chaque création.
+          </p>
+        </div>
+
+        <div class="surface-panel">
+          <h3 style="margin-block-end: 0.6rem;">Commandes & visites</h3>
+          <p style="margin-block-end: 0;">
+            Vous souhaitez découvrir les pièces disponibles ou discuter d'une commande sur mesure (arts de la table, pièces décoratives) ?{' '}
+            <a href={withBase('contact')} class="text-link">Écrire à l'atelier</a>.
+          </p>
+        </div>
+      </div>
+
+      {highlight && (
+        <div class="atelier-photo">
+          <img
+            src={withBase(highlight.sm)}
+            alt={highlight.alt}
+            width={highlight.smWidth}
+            height={highlight.smHeight}
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

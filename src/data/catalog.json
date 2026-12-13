@@ -1,0 +1,293 @@
+{
+  "generatedAt": "2026-12-13T14:50:31.680Z",
+  "demoMode": false,
+  "categories": [
+    {
+      "slug": "assiettes",
+      "name": "Assiettes",
+      "count": 3,
+      "cover": {
+        "id": "assiettes-cover",
+        "title": "Assiettes — Pièce principale",
+        "alt": "Assiettes en grès — création artisanale CZ.Ceram (1)",
+        "sm": "images/catalog/assiettes/cover-sm.webp",
+        "lg": "images/catalog/assiettes/cover-lg.webp",
+        "smWidth": 600,
+        "smHeight": 750,
+        "lgWidth": 1600,
+        "lgHeight": 1600,
+        "isCover": true
+      },
+      "items": [
+        {
+          "id": "assiettes-cover",
+          "title": "Assiettes — Pièce principale",
+          "alt": "Assiettes en grès — création artisanale CZ.Ceram (1)",
+          "sm": "images/catalog/assiettes/cover-sm.webp",
+          "lg": "images/catalog/assiettes/cover-lg.webp",
+          "smWidth": 600,
+          "smHeight": 750,
+          "lgWidth": 1600,
+          "lgHeight": 1600,
+          "isCover": true
+        },
+        {
+          "id": "assiettes-photo-2",
+          "title": "Assiettes — Pièce n° 2",
+          "alt": "Assiettes en grès — création artisanale CZ.Ceram (2)",
+          "sm": "images/catalog/assiettes/photo-2-sm.webp",
+          "lg": "images/catalog/assiettes/photo-2-lg.webp",
+          "smWidth": 600,
+          "smHeight": 750,
+          "lgWidth": 1600,
+          "lgHeight": 1600,
+          "isCover": false
+        },
+        {
+          "id": "assiettes-photo-3",
+          "title": "Assiettes — Pièce n° 3",
+          "alt": "Assiettes en grès — création artisanale CZ.Ceram (3)",
+          "sm": "images/catalog/assiettes/photo-3-sm.webp",
+          "lg": "images/catalog/assiettes/photo-3-lg.webp",
+          "smWidth": 600,
+          "smHeight": 750,
+          "lgWidth": 1600,
+          "lgHeight": 1600,
+          "isCover": false
+        }
+      ]
+    },
+    {
+      "slug": "bols",
+      "name": "Bols",
+      "count": 4,
+      "cover": {
+        "id": "bols-cover",
+        "title": "Bols — Pièce principale",
+        "alt": "Bols en grès — création artisanale CZ.Ceram (1)",
+        "sm": "images/catalog/bols/cover-sm.webp",
+        "lg": "images/catalog/bols/cover-lg.webp",
+        "smWidth": 600,
+        "smHeight": 750,
+        "lgWidth": 1600,
+        "lgHeight": 1600,
+        "isCover": true
+      },
+      "items": [
+        {
+          "id": "bols-cover",
+          "title": "Bols — Pièce principale",
+          "alt": "Bols en grès — création artisanale CZ.Ceram (1)",
+          "sm": "images/catalog/bols/cover-sm.webp",
+          "lg": "images/catalog/bols/cover-lg.webp",
+          "smWidth": 600,
+          "smHeight": 750,
+          "lgWidth": 1600,
+          "lgHeight": 1600,
+          "isCover": true
+        },
+        {
+          "id": "bols-photo-2",
+          "title": "Bols — Pièce n° 2",
+          "alt": "Bols en grès — création artisanale CZ.Ceram (2)",
+          "sm": "images/catalog/bols/photo-2-sm.webp",
+          "lg": "images/catalog/bols/photo-2-lg.webp",
+          "smWidth": 600,
+          "smHeight": 750,
+          "lgWidth": 1600,
+          "lgHeight": 1600,
+          "isCover": false
+        },
+        {
+          "id": "bols-photo-3",
+          "title": "Bols — Pièce n° 3",
+          "alt": "Bols en grès — création artisanale CZ.Ceram (3)",
+          "sm": "images/catalog/bols/photo-3-sm.webp",
+          "lg": "images/catalog/bols/photo-3-lg.webp",
+          "smWidth": 600,
+          "smHeight": 750,
+          "lgWidth": 1600,
+          "lgHeight": 1600,
+          "isCover": false
+        },
+        {
+          "id": "bols-photo-4",
+          "title": "Bols — Pièce n° 4",
+          "alt": "Bols en grès — création artisanale CZ.Ceram (4)",
+          "sm": "images/catalog/bols/photo-4-sm.webp",
+          "lg": "images/catalog/bols/photo-4-lg.webp",
+          "smWidth": 600,
+          "smHeight": 750,
+          "lgWidth": 1600,
+          "lgHeight": 1600,
+          "isCover": false
+        }
+      ]
+    },
+    {
+      "slug": "cylindres",
+      "name": "Cylindres",
+      "count": 1,
+      "cover": {
+        "id": "cylindres-cover",
+        "title": "Cylindres — Pièce principale",
+        "alt": "Cylindres en grès — création artisanale CZ.Ceram (1)",
+        "sm": "images/catalog/cylindres/cover-sm.webp",
+        "lg": "images/catalog/cylindres/cover-lg.webp",
+        "smWidth": 600,
+        "smHeight": 750,
+        "lgWidth": 1600,
+        "lgHeight": 2000,
+        "isCover": true
+      },
+      "items": [
+        {
+          "id": "cylindres-cover",
+          "title": "Cylindres — Pièce principale",
+          "alt": "Cylindres en grès — création artisanale CZ.Ceram (1)",
+          "sm": "images/catalog/cylindres/cover-sm.webp",
+          "lg": "images/catalog/cylindres/cover-lg.webp",
+          "smWidth": 600,
+          "smHeight": 750,
+          "lgWidth": 1600,
+          "lgHeight": 2000,
+          "isCover": true
+        }
+      ]
+    },
+    {
+      "slug": "soliflores",
+      "name": "Soliflores",
+      "count": 3,
+      "cover": {
+        "id": "soliflores-cover",
+        "title": "Soliflores — Pièce principale",
+        "alt": "Soliflores en grès — création artisanale CZ.Ceram (1)",
+        "sm": "images/catalog/soliflores/cover-sm.webp",
+        "lg": "images/catalog/soliflores/cover-lg.webp",
+        "smWidth": 600,
+        "smHeight": 750,
+        "lgWidth": 1600,
+        "lgHeight": 2000,
+        "isCover": true
+      },
+      "items": [
+        {
+          "id": "soliflores-cover",
+          "title": "Soliflores — Pièce principale",
+          "alt": "Soliflores en grès — création artisanale CZ.Ceram (1)",
+          "sm": "images/catalog/soliflores/cover-sm.webp",
+          "lg": "images/catalog/soliflores/cover-lg.webp",
+          "smWidth": 600,
+          "smHeight": 750,
+          "lgWidth": 1600,
+          "lgHeight": 2000,
+          "isCover": true
+        },
+        {
+          "id": "soliflores-photo-2",
+          "title": "Soliflores — Pièce n° 2",
+          "alt": "Soliflores en grès — création artisanale CZ.Ceram (2)",
+          "sm": "images/catalog/soliflores/photo-2-sm.webp",
+          "lg": "images/catalog/soliflores/photo-2-lg.webp",
+          "smWidth": 600,
+          "smHeight": 750,
+          "lgWidth": 1600,
+          "lgHeight": 2000,
+          "isCover": false
+        },
+        {
+          "id": "soliflores-photo-3",
+          "title": "Soliflores — Pièce n° 3",
+          "alt": "Soliflores en grès — création artisanale CZ.Ceram (3)",
+          "sm": "images/catalog/soliflores/photo-3-sm.webp",
+          "lg": "images/catalog/soliflores/photo-3-lg.webp",
+          "smWidth": 600,
+          "smHeight": 750,
+          "lgWidth": 1600,
+          "lgHeight": 2000,
+          "isCover": false
+        }
+      ]
+    },
+    {
+      "slug": "vases",
+      "name": "Vases",
+      "count": 5,
+      "cover": {
+        "id": "vases-cover",
+        "title": "Vases — Pièce principale",
+        "alt": "Vases en grès — création artisanale CZ.Ceram (1)",
+        "sm": "images/catalog/vases/cover-sm.webp",
+        "lg": "images/catalog/vases/cover-lg.webp",
+        "smWidth": 600,
+        "smHeight": 750,
+        "lgWidth": 1600,
+        "lgHeight": 2000,
+        "isCover": true
+      },
+      "items": [
+        {
+          "id": "vases-cover",
+          "title": "Vases — Pièce principale",
+          "alt": "Vases en grès — création artisanale CZ.Ceram (1)",
+          "sm": "images/catalog/vases/cover-sm.webp",
+          "lg": "images/catalog/vases/cover-lg.webp",
+          "smWidth": 600,
+          "smHeight": 750,
+          "lgWidth": 1600,
+          "lgHeight": 2000,
+          "isCover": true
+        },
+        {
+          "id": "vases-photo-2",
+          "title": "Vases — Pièce n° 2",
+          "alt": "Vases en grès — création artisanale CZ.Ceram (2)",
+          "sm": "images/catalog/vases/photo-2-sm.webp",
+          "lg": "images/catalog/vases/photo-2-lg.webp",
+          "smWidth": 600,
+          "smHeight": 750,
+          "lgWidth": 1600,
+          "lgHeight": 2000,
+          "isCover": false
+        },
+        {
+          "id": "vases-photo-3",
+          "title": "Vases — Pièce n° 3",
+          "alt": "Vases en grès — création artisanale CZ.Ceram (3)",
+          "sm": "images/catalog/vases/photo-3-sm.webp",
+          "lg": "images/catalog/vases/photo-3-lg.webp",
+          "smWidth": 600,
+          "smHeight": 750,
+          "lgWidth": 1600,
+          "lgHeight": 2000,
+          "isCover": false
+        },
+        {
+          "id": "vases-photo-4",
+          "title": "Vases — Pièce n° 4",
+          "alt": "Vases en grès — création artisanale CZ.Ceram (4)",
+          "sm": "images/catalog/vases/photo-4-sm.webp",
+          "lg": "images/catalog/vases/photo-4-lg.webp",
+          "smWidth": 600,
+          "smHeight": 750,
+          "lgWidth": 1600,
+          "lgHeight": 2000,
+          "isCover": false
+        },
+        {
+          "id": "vases-photo-5",
+          "title": "Vases — Pièce n° 5",
+          "alt": "Vases en grès — création artisanale CZ.Ceram (5)",
+          "sm": "images/catalog/vases/photo-5-sm.webp",
+          "lg": "images/catalog/vases/photo-5-lg.webp",
+          "smWidth": 600,
+          "smHeight": 750,
+          "lgWidth": 1600,
+          "lgHeight": 2000,
+          "isCover": false
+        }
+      ]
+    }
+  ]
+}

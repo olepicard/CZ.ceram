@@ -1,0 +1,253 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Contact — CZ.Ceram"
+  description="Contacter l'atelier CZ.Ceram pour une question, une visite ou une commande sur mesure."
+>
+  <section class="page-intro">
+    <div class="container">
+      <h1>Contact</h1>
+      <p class="lead">
+        Une question sur une pièce, une disponibilité ou un projet sur mesure ? Laissez un message à l'atelier.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container contact-layout">
+      <!--
+        Prêt pour Web3Forms (gratuit, sans serveur) :
+        1. Obtenez une clé sur https://web3forms.com
+        2. Remplacez [VOTRE_CLE_WEB3FORMS] ci-dessous.
+        Alternative Formspree : remplacez `action` par https://formspree.io/f/[VOTRE_ID] et supprimez le champ `access_key`.
+      -->
+      <form
+        id="contact-form"
+        class="contact-form"
+        action="https://api.web3forms.com/submit"
+        method="POST"
+        novalidate
+      >
+        <input type="hidden" name="access_key" value="[VOTRE_CLE_WEB3FORMS]" />
+        <input type="hidden" name="subject" value="Nouveau message — CZ.Ceram" />
+        <input
+          type="checkbox"
+          name="botcheck"
+          class="visually-hidden"
+          tabindex="-1"
+          aria-hidden="true"
+          autocomplete="off"
+        />
+
+        <div class="field">
+          <label for="contact-name">Nom <span aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="contact-name"
+            name="name"
+            required
+            minlength="2"
+            autocomplete="name"
+            enterkeyhint="next"
+            data-error="name-error"
+          />
+          <div id="name-error" class="error-msg">
+            <span role="img" aria-label="Erreur">!</span> Merci d'indiquer votre nom (au moins 2 caractères).
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="contact-email">Adresse e-mail <span aria-hidden="true">*</span></label>
+          <span id="email-hint" class="hint">Format attendu : vous@exemple.fr</span>
+          <input
+            type="email"
+            id="contact-email"
+            name="email"
+            required
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            aria-describedby="email-hint"
+            data-error="email-error"
+          />
+          <div id="email-error" class="error-msg">
+            <span role="img" aria-label="Erreur">!</span> Saisissez une adresse e-mail valide (ex. vous@exemple.fr).
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+          <textarea
+            id="contact-message"
+            name="message"
+            required
+            minlength="10"
+            enterkeyhint="done"
+            data-error="message-error"
+          ></textarea>
+          <div id="message-error" class="error-msg">
+            <span role="img" aria-label="Erreur">!</span> Merci d'écrire un message d'au moins 10 caractères.
+          </div>
+        </div>
+
+        <button type="submit" id="contact-submit" class="btn-primary">
+          Envoyer le message
+        </button>
+
+        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+
+      <aside class="surface-panel prose" style="gap: 1.5rem;">
+        <div>
+          <h2 style="font-size: 1.5rem; margin-block-end: 0.6rem;">Suivre l'atelier</h2>
+          <p style="margin-block-end: 0.5rem;">
+            Retrouvez les sorties de four et pièces en cours de création sur Instagram :
+          </p>
+          <p style="margin: 0;">
+            <a
+              href="https://www.instagram.com/[compte-instagram]"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-link"
+            >
+              @[compte-instagram]
+            </a>
+          </p>
+        </div>
+
+        <div>
+          <h2 style="font-size: 1.5rem; margin-block-end: 0.6rem;">Coordonnées directes</h2>
+          <p style="margin-block-end: 0.25rem; color: var(--text-muted);">
+            E-mail : [Email]
+          </p>
+          <p style="margin: 0; color: var(--text-muted);">
+            Atelier : [Ville / Département]
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const statusBox = document.getElementById('form-status') as HTMLElement;
+    const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement;
+    const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
+    const dirtyState = new WeakMap<HTMLElement, { hasInteracted: boolean; hasBlurred: boolean }>();
+
+    const linkError = (el: HTMLElement, shown: boolean) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute('aria-describedby') || '')
+        .split(/\s+/)
+        .filter((id) => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+      else el.removeAttribute('aria-describedby');
+    };
+
+    const syncField = (el: HTMLInputElement | HTMLTextAreaElement) => {
+      let invalid = false;
+      if (supportsUserInvalid) {
+        invalid = el.matches(':user-invalid');
+      } else {
+        const state = dirtyState.get(el);
+        if (state?.hasBlurred) {
+          invalid = !el.validity.valid;
+          el.classList.toggle('user-invalid-fallback', invalid);
+          el.classList.toggle('user-valid-fallback', !invalid);
+        }
+      }
+      el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+      linkError(el, invalid);
+    };
+
+    const controls = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[name]:not([type="hidden"]):not([name="botcheck"]), textarea'));
+    controls.forEach((el) => el.setAttribute('aria-invalid', 'false'));
+
+    form.addEventListener('blur', (e) => {
+      const target = e.target as HTMLInputElement | HTMLTextAreaElement;
+      if (!target.checkValidity) return;
+      const state = dirtyState.get(target) || { hasInteracted: false, hasBlurred: false };
+      state.hasBlurred = true;
+      dirtyState.set(target, state);
+      if (supportsUserInvalid || state.hasInteracted) syncField(target);
+    }, true);
+
+    form.addEventListener('input', (e) => {
+      const target = e.target as HTMLInputElement | HTMLTextAreaElement;
+      if (!target.checkValidity) return;
+      const state = dirtyState.get(target) || { hasInteracted: false, hasBlurred: false };
+      state.hasInteracted = true;
+      dirtyState.set(target, state);
+      if (target.getAttribute('aria-invalid') === 'true' || state.hasBlurred) {
+        syncField(target);
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusBox.textContent = '';
+
+      let firstInvalid: HTMLInputElement | HTMLTextAreaElement | null = null;
+      for (const el of controls) {
+        dirtyState.set(el, { hasInteracted: true, hasBlurred: true });
+        if (!el.validity.valid && !firstInvalid) {
+          firstInvalid = el;
+        }
+        if (!supportsUserInvalid) {
+          el.classList.toggle('user-invalid-fallback', !el.validity.valid);
+          el.classList.toggle('user-valid-fallback', el.validity.valid);
+        }
+        el.setAttribute('aria-invalid', el.validity.valid ? 'false' : 'true');
+        linkError(el, !el.validity.valid);
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      const accessKey = form.querySelector<HTMLInputElement>('input[name="access_key"]')?.value || '';
+      if (accessKey.includes('[VOTRE_CLE_WEB3FORMS]')) {
+        statusBox.textContent =
+          "Formulaire prêt : remplacez [VOTRE_CLE_WEB3FORMS] dans src/pages/contact.astro par votre clé Web3Forms (ou votre endpoint Formspree) pour activer l'envoi.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Envoi en cours…';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          form.reset();
+          controls.forEach((el) => {
+            dirtyState.delete(el);
+            el.classList.remove('user-invalid-fallback', 'user-valid-fallback');
+            el.setAttribute('aria-invalid', 'false');
+            linkError(el, false);
+          });
+          statusBox.textContent = 'Merci, votre message a bien été envoyé à l’atelier.';
+        } else {
+          statusBox.textContent = "L'envoi a échoué pour le moment. Merci de réessayer ultérieurement.";
+        }
+      } catch {
+        statusBox.textContent = 'Impossible de joindre le service d’envoi. Vérifiez votre connexion.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Envoyer le message';
+      }
+    });
+  }
+</script>

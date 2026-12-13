@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import catalog from '../data/catalog.json';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout title="CZ.Ceram — Céramique artisanale en grès">
+  <section class="page-intro">
+    <div class="container">
+      <h1>Créations en grès</h1>
+      <p class="lead">
+        Pièces façonnées à la main en petites séries, entre sobriété des formes, terre brute et émaux minéraux.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-block" aria-label="Types de céramiques">
+    <div class="container">
+      <div class="catalog-grid">
+        {catalog.categories.map((cat, index) => (
+          <a href={withBase(`creations/${cat.slug}`)} class="category-card">
+            <div class="card-media">
+              <img
+                src={withBase(cat.cover.sm)}
+                alt={cat.cover.alt}
+                width={cat.cover.smWidth}
+                height={cat.cover.smHeight}
+                fetchpriority={index < 2 ? 'high' : undefined}
+                loading={index >= 2 ? 'lazy' : undefined}
+                decoding="async"
+              />
+            </div>
+            <div class="category-meta">
+              <h2 class="category-title">{cat.name}</h2>
+              <span class="category-count">
+                {cat.count} {cat.count > 1 ? 'pièces' : 'pièce'}
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

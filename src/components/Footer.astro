@@ -1,0 +1,17 @@
+---
+import { withBase } from '../utils/paths';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p style="margin: 0;">© {year} CZ.Ceram — Céramique artisanale en grès</p>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/[compte-instagram]" target="_blank" rel="noopener noreferrer">
+        Instagram
+      </a>
+      <a href={withBase('contact')}>Contact</a>
+      <a href={withBase('mentions-legales')}>Mentions légales</a>
+    </div>
+  </div>
+</footer>

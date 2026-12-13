@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import catalog from '../../data/catalog.json';
+import { withBase } from '../../utils/paths';
+
+export function getStaticPaths() {
+  return catalog.categories.map((category) => ({
+    params: { category: category.slug },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+
+const lightboxItems = category.items.map((item) => ({
+  title: item.title,
+  alt: item.alt,
+  lg: withBase(item.lg),
+  lgWidth: item.lgWidth,
+  lgHeight: item.lgHeight,
+}));
+---
+
+<BaseLayout
+  title={`${category.name} — CZ.Ceram`}
+  description={`Découvrir les ${category.name.toLowerCase()} façonnés à la main par l'atelier CZ.Ceram.`}
+>
+  <section class="page-intro">
+    <div class="container">
+      <a href={withBase('')} class="breadcrumb">← Retour aux créations</a>
+      <h1>{category.name}</h1>
+      <p class="lead">
+        {category.count} {category.count > 1 ? 'pièces présentées' : 'pièce présentée'} — cliquez sur une photographie pour observer la matière et les émaux en grand format.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-block" aria-label={`Galerie ${category.name}`}>
+    <div class="container">
+      <div class="catalog-grid">
+        {category.items.map((item, index) => (
+          <button
+            type="button"
+            class="piece-trigger"
+            data-lightbox-index={index}
+            aria-label={`Agrandir ${item.title}`}
+          >
+            <div class="card-media">
+              <img
+                src={withBase(item.sm)}
+                alt={item.alt}
+                width={item.smWidth}
+                height={item.smHeight}
+                fetchpriority={index === 0 ? 'high' : undefined}
+                loading={index > 0 ? 'lazy' : undefined}
+                decoding="async"
+              />
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Lightbox items={lightboxItems} />
+</BaseLayout>

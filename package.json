@@ -1,0 +1,19 @@
+{
+  "name": "cz-ceram",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Site vitrine minimaliste pour l'atelier de céramique CZ.Ceram",
+  "scripts": {
+    "optimize": "node scripts/optimize-images.mjs",
+    "dev": "astro dev",
+    "build": "node scripts/optimize-images.mjs && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.16.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}

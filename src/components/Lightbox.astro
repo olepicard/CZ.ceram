@@ -1,0 +1,145 @@
+---
+interface LightboxItem {
+  title: string;
+  alt: string;
+  lg: string;
+  lgWidth: number;
+  lgHeight: number;
+}
+
+interface Props {
+  items: LightboxItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<dialog
+  id="lightbox"
+  class="lightbox"
+  closedby="any"
+  aria-labelledby="lightbox-caption"
+  data-items={JSON.stringify(items)}
+>
+  <div class="lightbox-toolbar">
+    <span id="lightbox-counter" class="lightbox-counter" aria-live="polite">1 / {items.length}</span>
+    <div class="lightbox-actions">
+      <button type="button" id="lightbox-zoom" class="lightbox-btn" aria-pressed="false">
+        Zoom HD
+      </button>
+      <button type="button" id="lightbox-close" class="lightbox-btn" aria-label="Fermer la vue détaillée">
+        Fermer
+      </button>
+    </div>
+  </div>
+
+  <div id="lightbox-stage" class="lightbox-stage" data-zoomed="false">
+    <img id="lightbox-img" class="lightbox-image" src="" alt="" />
+  </div>
+
+  <div class="lightbox-footer">
+    <h2 id="lightbox-caption" class="lightbox-caption"></h2>
+    <div class="lightbox-nav">
+      <button type="button" id="lightbox-prev" class="lightbox-btn" aria-label="Pièce précédente">
+        ← Précédent
+      </button>
+      <button type="button" id="lightbox-next" class="lightbox-btn" aria-label="Pièce suivante">
+        Suivant →
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
+  if (dialog) {
+    const items = JSON.parse(dialog.dataset.items || '[]') as Array<{
+      title: string;
+      alt: string;
+      lg: string;
+      lgWidth: number;
+      lgHeight: number;
+    }>;
+
+    const img = document.getElementById('lightbox-img') as HTMLImageElement;
+    const caption = document.getElementById('lightbox-caption') as HTMLElement;
+    const counter = document.getElementById('lightbox-counter') as HTMLElement;
+    const stage = document.getElementById('lightbox-stage') as HTMLElement;
+    const zoomBtn = document.getElementById('lightbox-zoom') as HTMLButtonElement;
+    const closeBtn = document.getElementById('lightbox-close') as HTMLButtonElement;
+    const prevBtn = document.getElementById('lightbox-prev') as HTMLButtonElement;
+    const nextBtn = document.getElementById('lightbox-next') as HTMLButtonElement;
+
+    let currentIndex = 0;
+
+    const setZoom = (zoomed: boolean) => {
+      stage.dataset.zoomed = zoomed ? 'true' : 'false';
+      zoomBtn.setAttribute('aria-pressed', zoomed ? 'true' : 'false');
+      zoomBtn.textContent = zoomed ? 'Réduire' : 'Zoom HD';
+    };
+
+    const render = (index: number) => {
+      if (!items.length) return;
+      currentIndex = (index + items.length) % items.length;
+      const item = items[currentIndex];
+      setZoom(false);
+      img.src = item.lg;
+      img.alt = item.alt;
+      img.width = item.lgWidth;
+      img.height = item.lgHeight;
+      caption.textContent = item.title;
+      counter.textContent = `${currentIndex + 1} / ${items.length}`;
+      prevBtn.disabled = items.length <= 1;
+      nextBtn.disabled = items.length <= 1;
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-lightbox-index]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const idx = Number(trigger.dataset.lightboxIndex || '0');
+        render(idx);
+        dialog.showModal();
+        closeBtn.focus();
+      });
+    });
+
+    closeBtn.addEventListener('click', () => dialog.close());
+    prevBtn.addEventListener('click', () => render(currentIndex - 1));
+    nextBtn.addEventListener('click', () => render(currentIndex + 1));
+
+    const toggleZoom = () => setZoom(stage.dataset.zoomed !== 'true');
+    zoomBtn.addEventListener('click', toggleZoom);
+    img.addEventListener('click', toggleZoom);
+
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        render(currentIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        render(currentIndex + 1);
+      }
+    });
+
+    dialog.addEventListener('close', () => {
+      setZoom(false);
+      dialog.returnValue = '';
+    });
+
+    // Fallback pour navigateurs sans support natif de `closedby="any"` (ex. Safari)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e: PointerEvent) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutside(e);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e)) {
+          dialog.close();
+        }
+      });
+    }
+  }
+</script>

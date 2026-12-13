@@ -1,0 +1,28 @@
+{
+  "exhibitions": [
+    {
+      "id": "expo-printemps",
+      "dates": "Printemps 2027",
+      "title": "Marché de potiers — [Ville / Région]",
+      "location": "[Place ou Lieu], [Code Postal Ville]",
+      "type": "Marché de potiers",
+      "details": "Stand en plein air — sélection de soliflores, bols et vases en grès."
+    },
+    {
+      "id": "expo-atelier",
+      "dates": "Sur rendez-vous",
+      "title": "Visite de l'atelier CZ.Ceram",
+      "location": "[Ville / Département]",
+      "type": "Atelier",
+      "details": "Découverte des pièces disponibles et commandes sur mesure via la page Contact."
+    }
+  ],
+  "stockists": [
+    {
+      "id": "boutique-1",
+      "name": "[Nom de la boutique / galerie]",
+      "location": "[Ville]",
+      "details": "Sélection permanente de pièces utilitaires et décoratives."
+    }
+  ]
+}
