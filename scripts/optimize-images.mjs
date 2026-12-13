@@ -15,6 +15,7 @@ import sharp from 'sharp';
 const RAW_DIR = path.resolve('raw-images');
 const PUBLIC_CATALOG_DIR = path.resolve('public', 'images', 'catalog');
 const DATA_FILE = path.resolve('src', 'data', 'catalog.json');
+const METADATA_FILE = path.resolve('src', 'data', 'pieces-metadata.json');
 
 const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.tiff']);
 const SM_WIDTH = 600;
@@ -64,6 +65,28 @@ function buildPieceTitle(categoryName, index, baseName) {
   return `${categoryName} — Pièce n° ${index + 1}`;
 }
 
+async function loadPieceMetadata() {
+  try {
+    const raw = await fs.readFile(METADATA_FILE, 'utf8');
+    return JSON.parse(raw);
+  } catch {
+    return {};
+  }
+}
+
+function enrichPieceInfo(id, categoryName, index, baseName, metadataMap) {
+  const custom = metadataMap[id] || {};
+  return {
+    title: custom.title || buildPieceTitle(categoryName, index, baseName),
+    description:
+      custom.description ||
+      `Pièce artisanale de la série ${categoryName.toLowerCase()}, façonnée à la main en petite série.`,
+    technique: custom.technique || 'Tournage ou modelage en grès',
+    glaze: custom.glaze || 'Émail minéral d’atelier',
+    details: custom.details || 'Cuisson haute température',
+  };
+}
+
 async function generateDemoCatalog() {
   const demoCategories = [
     { slug: 'soliflores', name: 'Soliflores', tones: ['#D9CFC1', '#C8BEB0'] },
@@ -71,6 +94,7 @@ async function generateDemoCatalog() {
     { slug: 'cylindres', name: 'Cylindres', tones: ['#C4C9C2', '#AEB5AC'] },
   ];
 
+  const pieceMetadata = await loadPieceMetadata();
   await fs.rm(PUBLIC_CATALOG_DIR, { recursive: true, force: true });
   await fs.mkdir(PUBLIC_CATALOG_DIR, { recursive: true });
 
@@ -107,9 +131,15 @@ async function generateDemoCatalog() {
         .webp({ quality: WEBP_QUALITY })
         .toFile(path.join(outDir, lgName));
 
+      const id = `${cat.slug}-${base}`;
+      const info = enrichPieceInfo(id, cat.name, i, base, {});
       items.push({
-        id: `${cat.slug}-${base}`,
-        title: buildPieceTitle(cat.name, i, base),
+        id,
+        title: info.title,
+        description: info.description,
+        technique: info.technique,
+        glaze: info.glaze,
+        details: info.details,
         alt: `${cat.name} en grès artisanal — visuel de démonstration ${i + 1}`,
         sm: `images/catalog/${cat.slug}/${smName}`,
         lg: `images/catalog/${cat.slug}/${lgName}`,
@@ -159,6 +189,7 @@ async function optimizeCatalog() {
     return;
   }
 
+  const pieceMetadata = await loadPieceMetadata();
   await fs.rm(PUBLIC_CATALOG_DIR, { recursive: true, force: true });
   await fs.mkdir(PUBLIC_CATALOG_DIR, { recursive: true });
 
@@ -234,10 +265,16 @@ async function optimizeCatalog() {
         .toFile(lgPath);
 
       const isCover = i === 0;
+      const id = `${slug}-${baseName}`;
+      const info = enrichPieceInfo(id, categoryName, i, baseName, pieceMetadata);
       items.push({
-        id: `${slug}-${baseName}`,
-        title: buildPieceTitle(categoryName, i, baseName),
-        alt: `${categoryName} en grès — création artisanale CZ.Ceram (${i + 1})`,
+        id,
+        title: info.title,
+        description: info.description,
+        technique: info.technique,
+        glaze: info.glaze,
+        details: info.details,
+        alt: `${info.title} — ${info.glaze}`,
         sm: `images/catalog/${slug}/${smFile}`,
         lg: `images/catalog/${slug}/${lgFile}`,
         smWidth: smInfo.width,

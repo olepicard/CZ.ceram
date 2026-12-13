@@ -6,6 +6,7 @@ Site statique minimaliste conçu avec **Astro** et **Sharp**, prêt pour un dép
 
 - `raw-images/` : photos sources classées par catégorie (`soliflores/`, `vases/`, `bols/`, `assiettes/`, `cylindres/`). Les dossiers commençant par `_` (ex. `_a-trier/`) sont ignorés lors de la génération du site.
 - `scripts/optimize-images.mjs` : génère automatiquement les vignettes 4:5 (`-sm.webp`, 600 px) et les vues zoom haute définition (`-lg.webp`, max 1600 px) dans `public/images/catalog/`, puis met à jour `src/data/catalog.json`.
+- `src/data/pieces-metadata.json` : titres, descriptifs en une phrase, techniques et émaux associés à chaque pièce (`<categorie>-<nom>`).
 - `src/data/exhibitions.json` : agenda des marchés de potiers, expositions et points de vente.
 - `src/pages/` : pages du site (`index.astro`, `creations/[category].astro`, `atelier.astro`, `expositions.astro`, `contact.astro`, `mentions-legales.astro`).
 

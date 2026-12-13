@@ -1,6 +1,10 @@
 ---
 interface LightboxItem {
   title: string;
+  description: string;
+  technique: string;
+  glaze: string;
+  details: string;
   alt: string;
   lg: string;
   lgWidth: number;
@@ -38,7 +42,11 @@ const { items } = Astro.props;
   </div>
 
   <div class="lightbox-footer">
-    <h2 id="lightbox-caption" class="lightbox-caption"></h2>
+    <div class="lightbox-meta">
+      <h2 id="lightbox-caption" class="lightbox-caption"></h2>
+      <p id="lightbox-description" class="lightbox-description"></p>
+      <p id="lightbox-specs" class="lightbox-specs"></p>
+    </div>
     <div class="lightbox-nav">
       <button type="button" id="lightbox-prev" class="lightbox-btn" aria-label="Pièce précédente">
         ← Précédent
@@ -55,6 +63,10 @@ const { items } = Astro.props;
   if (dialog) {
     const items = JSON.parse(dialog.dataset.items || '[]') as Array<{
       title: string;
+      description: string;
+      technique: string;
+      glaze: string;
+      details: string;
       alt: string;
       lg: string;
       lgWidth: number;
@@ -63,6 +75,8 @@ const { items } = Astro.props;
 
     const img = document.getElementById('lightbox-img') as HTMLImageElement;
     const caption = document.getElementById('lightbox-caption') as HTMLElement;
+    const description = document.getElementById('lightbox-description') as HTMLElement;
+    const specs = document.getElementById('lightbox-specs') as HTMLElement;
     const counter = document.getElementById('lightbox-counter') as HTMLElement;
     const stage = document.getElementById('lightbox-stage') as HTMLElement;
     const zoomBtn = document.getElementById('lightbox-zoom') as HTMLButtonElement;
@@ -88,6 +102,8 @@ const { items } = Astro.props;
       img.width = item.lgWidth;
       img.height = item.lgHeight;
       caption.textContent = item.title;
+      description.textContent = item.description;
+      specs.textContent = `${item.technique} · ${item.glaze} · ${item.details}`;
       counter.textContent = `${currentIndex + 1} / ${items.length}`;
       prevBtn.disabled = items.length <= 1;
       nextBtn.disabled = items.length <= 1;

@@ -15,6 +15,10 @@ const { category } = Astro.props;
 
 const lightboxItems = category.items.map((item) => ({
   title: item.title,
+  description: item.description,
+  technique: item.technique,
+  glaze: item.glaze,
+  details: item.details,
   alt: item.alt,
   lg: withBase(item.lg),
   lgWidth: item.lgWidth,
@@ -40,24 +44,45 @@ const lightboxItems = category.items.map((item) => ({
     <div class="container">
       <div class="catalog-grid">
         {category.items.map((item, index) => (
-          <button
-            type="button"
-            class="piece-trigger"
-            data-lightbox-index={index}
-            aria-label={`Agrandir ${item.title}`}
-          >
-            <div class="card-media">
-              <img
-                src={withBase(item.sm)}
-                alt={item.alt}
-                width={item.smWidth}
-                height={item.smHeight}
-                fetchpriority={index === 0 ? 'high' : undefined}
-                loading={index > 0 ? 'lazy' : undefined}
-                decoding="async"
-              />
+          <article class="piece-card">
+            <button
+              type="button"
+              class="piece-trigger"
+              data-lightbox-index={index}
+              aria-label={`Agrandir ${item.title}`}
+            >
+              <div class="card-media">
+                <img
+                  src={withBase(item.sm)}
+                  alt={item.alt}
+                  width={item.smWidth}
+                  height={item.smHeight}
+                  fetchpriority={index === 0 ? 'high' : undefined}
+                  loading={index > 0 ? 'lazy' : undefined}
+                  decoding="async"
+                />
+              </div>
+            </button>
+
+            <div class="piece-info">
+              <h2 class="piece-title">{item.title}</h2>
+              <p class="piece-description">{item.description}</p>
+              <dl class="piece-specs">
+                <div class="piece-spec-row">
+                  <dt>Technique</dt>
+                  <dd>{item.technique}</dd>
+                </div>
+                <div class="piece-spec-row">
+                  <dt>Émaux</dt>
+                  <dd>{item.glaze}</dd>
+                </div>
+                <div class="piece-spec-row">
+                  <dt>Finition</dt>
+                  <dd>{item.details}</dd>
+                </div>
+              </dl>
             </div>
-          </button>
+          </article>
         ))}
       </div>
     </div>

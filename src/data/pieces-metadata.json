@@ -1,0 +1,114 @@
+{
+  "assiettes-cover": {
+    "title": "Assiette creuse bleu moucheté",
+    "description": "Assiette creuse montée sur un petit pied tourné, offrant un bassin largement ouvert aux nuances minérales profondes.",
+    "technique": "Tournage en grès",
+    "glaze": "Émail bleu cendré moucheté d'oxydes",
+    "details": "Cuisson haute température (grès vitrifié)"
+  },
+  "assiettes-photo-2": {
+    "title": "Assiette creuse céladon mouchetée",
+    "description": "Assiette creuse à courbe douce et bord fin souligné par la terre, habillée d'un vert céladon poudré.",
+    "technique": "Tournage en grès",
+    "glaze": "Émail céladon sauge légèrement moucheté, lèvre semi-brute",
+    "details": "Cuisson haute température"
+  },
+  "assiettes-photo-3": {
+    "title": "Assiette creuse bicolore bleu ciel",
+    "description": "Assiette creuse jouant sur le contraste entre une face extérieure blanche satinée et un intérieur bleu ciel nuancé.",
+    "technique": "Tournage en grès fin",
+    "glaze": "Émail blanc satiné à l'extérieur, émail bleu ciel fluide à l'intérieur",
+    "details": "Cuisson haute température"
+  },
+  "bols-cover": {
+    "title": "Bol boule gris-bleu et base minérale",
+    "description": "Bol arrondi à panse généreuse et ouverture resserrée, où l'émail clair se fond dans une base minérale texturée.",
+    "technique": "Tournage en grès",
+    "glaze": "Émail gris-bleu moucheté en superposition sur grès texturé en pied",
+    "details": "Cuisson haute température"
+  },
+  "bols-photo-2": {
+    "title": "Bol bas à épaulement blanc bullé",
+    "description": "Bol bas à épaulement marqué et large col rentrant, animé par un émail blanc aux reliefs bullés.",
+    "technique": "Tournage en grès",
+    "glaze": "Émail blanc texturé à effet de cratères et bulles figées",
+    "details": "Cuisson haute température"
+  },
+  "bols-photo-3": {
+    "title": "Bol bas en biscuit blanc mat",
+    "description": "Bol sculptural à silhouette géométrique et col rentrant, laissé en finition mate pour souligner la pureté de la ligne.",
+    "technique": "Tournage en terre blanche",
+    "glaze": "Pièce brute en biscuit mat, sans couverte brillante",
+    "details": "Finition mate naturelle d'atelier"
+  },
+  "bols-photo-4": {
+    "title": "Bol sur pied beige à bord épais",
+    "description": "Bol profond monté sur pied, doté d'une lèvre épaisse et d'une panse chaleureuse aux nuances crème et miel.",
+    "technique": "Tournage en grès",
+    "glaze": "Émail beige nuancé à l'extérieur, blanc cendré à l'intérieur",
+    "details": "Cuisson haute température"
+  },
+  "cylindres-cover": {
+    "title": "Cylindre raku craquelé noir et blanc",
+    "description": "Pièce cylindrique droite traversée d'un réseau organique de craquelures enfumées contrastant avec la douceur de l'émail blanc.",
+    "technique": "Tournage en grès chamotté, cuisson Raku",
+    "glaze": "Émail blanc craquelé à chaud avec enfumage au carbone",
+    "details": "Pièce décorative (terre poreuse caractéristique du raku)"
+  },
+  "soliflores-cover": {
+    "title": "Soliflore grenade blanc cristallisé",
+    "description": "Petit soliflore sphérique surmonté d'un col pincé évoquant une grenade, paré d'un blanc nacré ponctué de micro-cristaux.",
+    "technique": "Tournage et col pincé à la main",
+    "glaze": "Émail blanc brillant à cristallisations discrètes",
+    "details": "Ouverture étroite pour tige unique ou fleur séchée"
+  },
+  "soliflores-photo-2": {
+    "title": "Petit soliflore dôme turquoise",
+    "description": "Soliflore en forme de dôme épuré, vêtu d'un émail turquoise lumineux ponctué de gouttes minérales à la base.",
+    "technique": "Tournage en grès",
+    "glaze": "Émail turquoise céladon brillant à légères réserves minérales",
+    "details": "Format miniature pour branche fine"
+  },
+  "soliflores-photo-3": {
+    "title": "Soliflore goutte céladon gris-bleu",
+    "description": "Soliflore aux courbes douces en goutte d'eau, enveloppé d'un émail satiné gris-bleu d'une grande sobriété.",
+    "technique": "Tournage en grès",
+    "glaze": "Émail satiné gris-bleu / céladon pâle",
+    "details": "Cuisson haute température"
+  },
+  "vases-cover": {
+    "title": "Vase organique en terres mêlées (face)",
+    "description": "Vase à panse généreuse et col librement découpé, façonné par association de deux terres contrastées aux motifs zébrés naturels.",
+    "technique": "Modelage et terres mêlées (nérikomi) sans moule",
+    "glaze": "Couverte transparente brillante révélant le contraste grès sombre et terre blanche",
+    "details": "Pièce unique à ouverture asymétrique"
+  },
+  "vases-photo-2": {
+    "title": "Vase organique en terres mêlées (vue plongeante)",
+    "description": "Vue en plongée dévoilant la finesse du col ondulé et la continuité des strates de terre jusque dans l'intérieur du vase.",
+    "technique": "Modelage et terres mêlées (nérikomi)",
+    "glaze": "Couverte transparente brillante intérieure et extérieure",
+    "details": "Pièce unique façonnée à la main"
+  },
+  "vases-photo-3": {
+    "title": "Vase sculptural noir et rouge cuivre",
+    "description": "Vase asymétrique à silhouette sculpturale et ouverture oblique, animé par des reflets métallisés noirs et rouge cuivre.",
+    "technique": "Modelage sculptural à la main",
+    "glaze": "Émail sombre à effets métallisés et nuances rouge de cuivre",
+    "details": "Cuisson à effets"
+  },
+  "vases-photo-4": {
+    "title": "Grand vase bouteille blanc cristallisé",
+    "description": "Vase élancé à panse ronde et long col évasé, recouvert d'un émail blanc givré aux cristaux délicats.",
+    "technique": "Tournage en grès fin",
+    "glaze": "Émail blanc givré à effet cristallin sur le col et l'épaule",
+    "details": "Grand format pour branchages"
+  },
+  "vases-photo-5": {
+    "title": "Petit vase ovoïde à coulure brune",
+    "description": "Petit vase ovoïde à lèvre légèrement pincée, illuminé par un émail blanc pur sur lequel glissent des coulures brunes et ambrées.",
+    "technique": "Tournage en grès",
+    "glaze": "Émail blanc brillant enrichi d'oxydes bruns coulants au col",
+    "details": "Cuisson haute température"
+  }
+}
